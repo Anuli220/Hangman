@@ -1,0 +1,46 @@
+import random
+
+words = ["teeth", "grape", "disease", "mustard", "plectrum"]
+secret_word = random.choice(words)
+
+guessed = [] 
+
+lives = 6
+
+while lives > 0:
+  display_word = ""
+  for letter in secret_word:
+    if letter in guessed:
+      display_word += letter + " "
+    else:
+      display_word += "_"
+    
+  print(display_word)
+  
+  if "_" not in display_word:
+    print("congratulations! You won!") 
+    break
+  
+  guess = input("guess a letter")
+  guess.lower()
+  
+  if len(guess) != 1 or not guess.isalpha():
+    print("Error: Needs to be a singular letter")
+    continue
+  
+  if guess in guessed:
+    print("you already guessed that!")
+    continue
+    
+  guessed.append(guess)
+  
+  if guess in secret_word:
+    print("good guess")
+  else:
+    lives = lives - 1
+    print("wrong guess, you have", lives, "remaining")
+  
+
+if lives == 0:
+  print("GAME OVER")
+  print("The word was",secret_word)
